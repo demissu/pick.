@@ -2,67 +2,91 @@
 
 **Find the RAWs that matter.**
 
-pick. is a minimal, offline macOS utility for photographers. It will match client-selected JPEG filenames to original RAW files on SD cards or local folders and copy matching RAW files to a chosen destination.
+A minimal, native macOS utility that finds and copies the RAW files you actually need.
 
-## Phase 03
+Built for photographers. Designed to stay out of the way.
 
-This phase provides the complete offline matching, ambiguity resolution, and verified copy workflow:
+## Why pick.
 
-- source and destination directory selection
-- source folder drag-and-drop
-- editable JPEG filename input with normalized, unique counting
-- TXT and CSV import, including quoted fields and filename headers
-- recursive, cancellable RAW scanning across nested source directories
-- exact, case-insensitive JPEG-basename to RAW-basename matching
-- matched, missing, and ambiguous results with deterministic ordering
-- result filtering, scan warnings, and matched file-size totals
-- manual ambiguous-candidate resolution
-- collision-aware transfer planning with capacity and path validation
-- staged, cancellable RAW copying with streaming SHA-256 verification
-- local TXT/CSV transfer reports and Finder integration
-- sandbox-compatible, session-only filesystem access
+You have hundreds of RAW files, but only a handful of selected JPEGs.
 
-Ambiguous candidates are never selected automatically. Copies never overwrite destination files, and source files are never moved, renamed, deleted, or modified.
+Instead of searching for each original manually, give pick. your selected filenames. It finds the matching RAW files and copies them into a destination folder.
 
-## Transfer safety
+Less searching. More editing.
 
-Each RAW is copied to an operation-owned temporary file in the destination filesystem. pick. flushes the staging file, verifies its size and SHA-256 digest, preserves the source modification date, then publishes the final filename. Existing identical files are reported as already present; different files are reported as conflicts. Only temporary files created by the current operation are cleaned up.
+## Features
 
-Partial transfers require explicit confirmation whenever files are missing, unresolved, conflicting, or invalid. Successfully completed copies remain in place if a later file fails or the operation is cancelled.
+- Exact, case-insensitive filename matching
+- Recursive folder and SD card scanning
+- TXT and CSV filename import
+- Drag-and-drop support
+- Manual duplicate resolution
+- SHA-256 file integrity verification
+- Safe copying without overwriting existing files
+- Detailed transfer reports
+- Native Light and Dark Mode
+- Completely offline operation
 
-## Requirements
+## How it works
 
-- macOS 14 or later
-- Xcode with the macOS 14 SDK or later
-- [XcodeGen](https://github.com/yonaskolb/XcodeGen)
-- Apple Silicon or Intel Mac supported by macOS 14
+1. Choose your source folder.
+2. Paste or import your selected filenames.
+3. Choose a destination folder.
+4. Match your RAW files.
+5. Review and copy.
 
-## Generate and open
+Your originals remain untouched.
 
-From the repository root:
+## Download
 
-```sh
+[Download the latest release](https://github.com/demissu/pick./releases/latest)
+
+- macOS 14.0 or later
+- Apple Silicon
+- Free and open source
+
+Open the DMG and drag pick. into your Applications folder.
+
+The current release is ad-hoc signed and is not notarized by Apple.
+
+## Supported formats
+
+`ARW` `CR2` `CR3` `NEF` `NRW` `RAF` `DNG` `ORF` `RW2` `PEF` `SRW` `RWL` `3FR` `FFF` `IIQ`
+
+## Privacy by design
+
+No accounts.  
+No analytics.  
+No telemetry.  
+No internet connection required.
+
+Your files never leave your Mac.
+
+## Built with
+
+Swift · SwiftUI · AppKit · CryptoKit · Geist Mono
+
+No third-party runtime dependencies.
+
+## Build from source
+
+```bash
+git clone https://github.com/demissu/pick..git
+cd pick.
 xcodegen generate
 open pick.xcodeproj
 ```
 
-Or open the generated project directly when it is already present:
-
-```sh
-open pick.xcodeproj
-```
-
-Select the `pick` scheme in Xcode and run the app.
-
-## Typography
-
-No licensed Geist Mono font asset is included or available locally in this project. The app uses the native macOS monospaced system font as an explicit fallback. A licensed Geist Mono asset can be added under `Resources` in a future phase.
-
-## Privacy
-
-Selected filesystem paths are held only in application memory for the current session. pick. does not persist security-scoped bookmarks or other sensitive path data.
+Requires Xcode and XcodeGen.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Released under the MIT License.
 
+Geist Mono is licensed under the SIL Open Font License 1.1.
+
+---
+
+Designed and developed by [Furkan Eldem](https://github.com/demissu).
+
+Made for photographers, by a photographer.
