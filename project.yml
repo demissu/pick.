@@ -1,0 +1,70 @@
+name: pick
+
+options:
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "14.0"
+
+settings:
+  base:
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    SWIFT_VERSION: "5.9"
+
+targets:
+  pick:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Views
+      - path: Components
+      - path: Models
+      - path: Services
+      - path: Resources
+        buildPhase: resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: pick.
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.photography
+        NSHumanReadableCopyright: Copyright © 2026 Furkan Eldem. All rights reserved.
+    entitlements:
+      path: App/pick.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.files.user-selected.read-write: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.furkaneldem.pick
+        PRODUCT_NAME: pick
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: true
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+
+  pickTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: pick
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.furkaneldem.pick.tests
+        GENERATE_INFOPLIST_FILE: true
+
+schemes:
+  pick:
+    build:
+      targets:
+        pick: all
+        pickTests: [test]
+    test:
+      targets:
+        - pickTests
+      gatherCoverageData: true
+
